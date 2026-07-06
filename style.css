@@ -1,0 +1,918 @@
+/* ==========================================================================
+   DESIGN TOKENS & SYSTEM VARIABLES (LUXURY LIGHT THEME ONLY)
+   ========================================================================== */
+:root {
+  /* Core Color Palette */
+  --color-cream: #FAF6F0;
+  --color-beige: #F5EFEB;
+  --color-champagne: #EADEC9;
+  --color-ivory: #FDFDFB;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3E5AB;
+  --color-rose-gold: #B76E79;
+  --color-rose-gold-light: #E8D3D5;
+  --color-coral: #E07A5F;
+  --color-coral-dark: #C9644A;
+  
+  /* Text Contrast Colors */
+  --text-primary: #2B2C30;
+  --text-secondary: #5F6166;
+  --text-muted: #8E9196;
+  --text-light: #FAF6F0;
+  
+  /* Glassmorphism Defaults */
+  --glass-bg: rgba(253, 251, 247, 0.75);
+  --glass-border: rgba(234, 222, 201, 0.5);
+  --glass-shadow: 0 16px 40px -10px rgba(183, 110, 121, 0.08), 
+                  0 8px 24px -12px rgba(212, 175, 55, 0.06);
+  --blur-amount: 14px;
+  
+  /* Typography */
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Layout Spaces */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-elastic: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==========================================================================
+   DYNAMIC LUXURY COLOR THEMES FOR GENERATED PRODUCT CARDS
+   ========================================================================== */
+
+/* 1. Cream Theme */
+.theme-cream {
+  --card-bg: linear-gradient(135deg, #FAF6F0 0%, #F5EFEB 100%);
+  --card-border: rgba(212, 175, 55, 0.25);
+  --card-accent: var(--color-gold);
+  --card-text-main: #332D24;
+  --card-text-sub: #6E6351;
+  --card-shadow: 0 20px 45px rgba(212, 175, 55, 0.08);
+}
+
+/* 2. Beige Theme */
+.theme-beige {
+  --card-bg: linear-gradient(135deg, #F3ECE6 0%, #E8DFD5 100%);
+  --card-border: rgba(183, 110, 121, 0.25);
+  --card-accent: var(--color-rose-gold);
+  --card-text-main: #3D352F;
+  --card-text-sub: #726359;
+  --card-shadow: 0 20px 45px rgba(183, 110, 121, 0.08);
+}
+
+/* 3. Soft Peach Theme */
+.theme-peach {
+  --card-bg: linear-gradient(135deg, #FFF5EE 0%, #FFE4E1 100%);
+  --card-border: rgba(224, 122, 95, 0.2);
+  --card-accent: #E07A5F;
+  --card-text-main: #4A322C;
+  --card-text-sub: #856157;
+  --card-shadow: 0 20px 45px rgba(224, 122, 95, 0.08);
+}
+
+/* 4. Soft Lavender Theme */
+.theme-lavender {
+  --card-bg: linear-gradient(135deg, #F8F4FF 0%, #EEE5FF 100%);
+  --card-border: rgba(162, 128, 235, 0.2);
+  --card-accent: #9D74EC;
+  --card-text-main: #33244F;
+  --card-text-sub: #66508F;
+  --card-shadow: 0 20px 45px rgba(162, 128, 235, 0.08);
+}
+
+/* 5. Light Mint Theme */
+.theme-mint {
+  --card-bg: linear-gradient(135deg, #F0FFF4 0%, #E6FFFA 100%);
+  --card-border: rgba(72, 187, 120, 0.2);
+  --card-accent: #319795;
+  --card-text-main: #1D3A3A;
+  --card-text-sub: #4A7A78;
+  --card-shadow: 0 20px 45px rgba(49, 151, 149, 0.08);
+}
+
+/* 6. Champagne Theme */
+.theme-champagne {
+  --card-bg: linear-gradient(135deg, #FDFBF7 0%, #EADEC9 100%);
+  --card-border: rgba(212, 175, 55, 0.3);
+  --card-accent: var(--color-gold);
+  --card-text-main: #383020;
+  --card-text-sub: #706245;
+  --card-shadow: 0 20px 45px rgba(212, 175, 55, 0.1);
+}
+
+/* 7. Soft Coral Theme */
+.theme-coral {
+  --card-bg: linear-gradient(135deg, #FFF6F4 0%, #FFECE8 100%);
+  --card-border: rgba(224, 122, 95, 0.25);
+  --card-accent: var(--color-coral);
+  --card-text-main: #4D2B24;
+  --card-text-sub: #8C5C52;
+  --card-shadow: 0 20px 45px rgba(224, 122, 95, 0.09);
+}
+
+/* 8. Warm Ivory Theme */
+.theme-ivory {
+  --card-bg: linear-gradient(135deg, #FFFFFF 0%, #FAF6F0 100%);
+  --card-border: rgba(212, 175, 55, 0.2);
+  --card-accent: var(--color-gold);
+  --card-text-main: #2E2B27;
+  --card-text-sub: #635F59;
+  --card-shadow: 0 20px 45px rgba(183, 110, 121, 0.06);
+}
+
+/* ==========================================================================
+   RESET & CORE BASE STYLES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  background-image: radial-gradient(at 0% 0%, rgba(245, 239, 235, 0.6) 0, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(234, 222, 201, 0.4) 0, transparent 50%),
+                    linear-gradient(180deg, var(--color-cream) 0%, var(--color-beige) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* Ambient glow circles behind UI */
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.glow-1 {
+  width: 350px;
+  height: 350px;
+  background-color: var(--color-rose-gold-light);
+  top: 15%;
+  left: 10%;
+}
+
+.glow-2 {
+  width: 400px;
+  height: 400px;
+  background-color: var(--color-champagne);
+  bottom: 15%;
+  right: 10%;
+}
+
+/* ==========================================================================
+   LAYOUT WRAPPER & HEADER
+   ========================================================================== */
+.app-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  z-index: 10;
+  position: relative;
+}
+
+.app-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 15px rgba(183, 110, 121, 0.05);
+  transition: var(--transition-elastic);
+}
+
+.logo-container:hover {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.app-logo {
+  filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.15));
+}
+
+.app-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #332D24 0%, #B76E79 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.app-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 460px;
+}
+
+/* ==========================================================================
+   GLASSMORPHISM CONTAINER / CARD TEMPLATE
+   ========================================================================== */
+.card {
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  transition: var(--transition-smooth);
+}
+
+.glassmorphism-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glassmorphism-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.75s;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.glassmorphism-card:hover::before {
+  left: 125%;
+}
+
+/* ==========================================================================
+   INPUT FORM STYLES
+   ========================================================================== */
+.input-section {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.form-label {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #332D24;
+  letter-spacing: 0.02em;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.form-input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-champagne);
+  background: rgba(255, 255, 255, 0.5);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.form-input:focus {
+  background: #FFFFFF;
+  border-color: var(--color-rose-gold);
+  box-shadow: 0 4px 15px rgba(183, 110, 121, 0.05);
+}
+
+.focus-border {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-rose-gold);
+  transition: var(--transition-smooth);
+  transform: translateX(-50%);
+}
+
+.form-input:focus ~ .focus-border {
+  width: calc(100% - 24px); /* Margins on input border curve */
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   BUTTON STYLES & INTERACTIVE STATES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 16px 32px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-elastic);
+  user-select: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-coral) 0%, var(--color-coral-dark) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(224, 122, 95, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(224, 122, 95, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--color-champagne);
+  color: var(--text-primary);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.btn-secondary:hover {
+  background: #FFFFFF;
+  border-color: var(--color-rose-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(183, 110, 121, 0.08);
+}
+
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  background: var(--color-beige);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--color-beige);
+}
+
+.btn:disabled svg {
+  opacity: 0.3;
+}
+
+/* Sparkle SVG Animation */
+.sparkle-icon {
+  transition: var(--transition-elastic);
+}
+
+.btn:hover .sparkle-icon {
+  transform: rotate(20deg) scale(1.15);
+}
+
+/* Accessibility Focus Outline */
+.btn:focus-visible, 
+.form-input:focus-visible, 
+.settings-btn:focus-visible,
+.product-card:focus-visible {
+  outline: 3px solid rgba(224, 122, 95, 0.6);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   LOADING STATE
+   ========================================================================== */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+  text-align: center;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Elegant gold/champagne loading animation */
+.loading-spinner {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.spinner-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  border-top-color: var(--color-gold);
+  animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinner-ring:nth-child(2) {
+  width: 80%;
+  height: 80%;
+  top: 10%;
+  left: 10%;
+  border-top-color: var(--color-rose-gold);
+  animation-duration: 1.6s;
+  animation-direction: reverse;
+}
+
+.spinner-ring:nth-child(3) {
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  left: 20%;
+  border-top-color: var(--color-coral);
+  animation-duration: 0.9s;
+}
+
+.spinner-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-gold);
+  border-radius: 50%;
+  top: calc(50% - 5px);
+  left: calc(50% - 5px);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+.loading-text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  animation: fadePulse 1.8s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   ELEGANT ERROR CARD
+   ========================================================================== */
+.error-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border-color: rgba(224, 122, 95, 0.25);
+  animation: shake 0.5s ease-in-out both;
+}
+
+.error-icon-container {
+  display: inline-flex;
+  padding: 16px;
+  background: rgba(224, 122, 95, 0.1);
+  border-radius: 50%;
+}
+
+.error-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--color-coral-dark);
+}
+
+.error-description {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 320px;
+}
+
+/* ==========================================================================
+   DYNAMIC PRODUCT CARD STYLING
+   ========================================================================== */
+.card-display-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.product-card {
+  background: var(--card-bg, var(--glass-bg));
+  border: 1px solid var(--card-border, var(--glass-border));
+  box-shadow: var(--card-shadow, var(--glass-shadow));
+  border-radius: var(--radius-xl);
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  transition: var(--transition-smooth);
+}
+
+.product-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 24px 50px -15px rgba(183, 110, 121, 0.12);
+}
+
+/* Accent decorative lines inside the card for premium craft feel */
+.card-header-accent,
+.card-footer-accent {
+  width: 50px;
+  height: 2px;
+  background: var(--card-accent, var(--color-gold));
+  opacity: 0.4;
+  border-radius: 2px;
+}
+
+.card-emoji-wrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+  animation: float 4s ease-in-out infinite alternate;
+}
+
+.card-emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.product-name {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--card-text-main, var(--text-primary));
+  letter-spacing: -0.01em;
+}
+
+.product-tagline {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--card-accent, var(--color-rose-gold));
+  line-height: 1.4;
+}
+
+.product-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--card-text-sub, var(--text-secondary));
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* Actions Panel */
+.action-buttons-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   SETTINGS MODAL & DRAWER STYLES
+   ========================================================================== */
+.settings-btn {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-elastic);
+}
+
+.settings-btn:hover {
+  transform: rotate(45deg) scale(1.08);
+  border-color: var(--color-rose-gold);
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(43, 44, 48, 0.3);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+  padding: 24px;
+  transition: opacity 0.30s ease;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+  animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+  color: var(--color-coral);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: #332D24;
+  margin-bottom: 8px;
+}
+
+.modal-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.modal-description a {
+  color: var(--color-coral);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.modal-description a:hover {
+  border-color: var(--color-coral);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.modal-actions .btn {
+  padding: 12px 24px;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION STYLES
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(43, 44, 48, 0.92);
+  color: #FFFFFF;
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  animation: toastIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both,
+             toastOut 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) 2.5s forwards;
+}
+
+.toast-success {
+  border-left: 4px solid var(--color-gold);
+}
+
+.toast-error {
+  border-left: 4px solid var(--color-coral);
+}
+
+/* ==========================================================================
+   UTILITIES & STATES
+   ========================================================================== */
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   KEYFRAME ANIMATIONS
+   ========================================================================== */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes fadePulse {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (DESKTOP, TABLET, MOBILE)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body {
+    align-items: flex-start;
+  }
+  
+  .app-container {
+    margin: 24px 16px;
+    gap: 24px;
+  }
+  
+  .app-title {
+    font-size: 2rem;
+  }
+  
+  .app-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .card {
+    padding: 24px;
+    border-radius: var(--radius-md);
+  }
+  
+  .product-card {
+    padding: 32px 20px;
+    border-radius: var(--radius-lg);
+  }
+  
+  .product-name {
+    font-size: 1.6rem;
+  }
+  
+  .product-tagline {
+    font-size: 1.05rem;
+  }
+  
+  .product-description {
+    font-size: 0.95rem;
+  }
+  
+  .action-buttons-group {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .btn {
+    padding: 14px 24px;
+    font-size: 0.95rem;
+  }
+  
+  .settings-btn {
+    top: 16px;
+    right: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 640px) {
+  body {
+    align-items: flex-start;
+  }
+  
+  .app-container {
+    margin: 24px auto;
+  }
+}
